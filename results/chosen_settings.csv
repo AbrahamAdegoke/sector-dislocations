@@ -1,0 +1,5 @@
+,params,val_auc,threshold,primary
+logit_size,{'C': 0.01},0.4098249192588815,0.4411328153579385,False
+logit_no_shape,{'C': 0.01},0.48835628080911103,0.47836346716416756,False
+logit_full,{'C': 0.01},0.5095189529151793,0.4614152664217427,False
+rf_full,"{'max_depth': 2, 'min_samples_leaf': 20}",0.5478497365289818,0.4613838476900291,True

@@ -53,3 +53,9 @@ FEATURES = [
     "dgs2", "slope", "slope_chg_20d",               # rates
 ]
 SHAPE_FEATURES = ["shock"]                          # dropped in the "without shape" comparison
+# Models (settings chosen on the validation set only)
+LOGIT_C_GRID = [0.01, 0.1, 1.0, 10.0]   # inverse strength of the L2 penalty
+RF_N_ESTIMATORS = 500
+RF_MAX_DEPTH = [2, 3, 5]
+RF_MIN_LEAF = [20, 50, 100]
+N_PLACEBO = 5                           # label permutations for the placebo test

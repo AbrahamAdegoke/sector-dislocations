@@ -42,3 +42,14 @@ VAL_END = "2019-12-31"                # model settings and decision threshold ch
 SEED = 42
 BOOT_N = 1000                         # bootstrap replications
 BOOT_FREQ = "Q"                       # block bootstrap: resample whole quarters of events
+
+# Model features (all measured at the close of the event day)
+FEATURES = [
+    "z", "abs_z",                                   # size and direction of the dislocation
+    "shock",                                        # sudden shock (-> 1) versus gradual drift (-> 1/20)
+    "sector_vol_20d", "beta", "rel_mom_12_1",       # the sector
+    "mkt_ret_20d", "mkt_vol_20d", "mkt_above_ma200", # the market
+    "vix", "vix_chg_20d", "dispersion_20d",         # stress
+    "dgs2", "slope", "slope_chg_20d",               # rates
+]
+SHAPE_FEATURES = ["shock"]                          # dropped in the "without shape" comparison

@@ -62,3 +62,6 @@ N_PLACEBO = 5                           # label permutations for the placebo tes
 # Backtest
 COST_BPS = 5                # per one-way trade, on the gross notional
 COST_BPS_ROBUST = 10
+
+BOOT_N_INFERENCE = 10000
+HOLM_ALPHA = 0.05

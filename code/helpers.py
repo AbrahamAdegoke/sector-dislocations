@@ -357,3 +357,35 @@ def backtest_summary(daily, active_slots, trade_net, n_slots):
             "mean_trade_bp": 1e4 * trade_net.mean() if len(trade_net) else np.nan,
             "active_day_share": (active_slots > 0).mean(),
             "mean_slot_allocation": active_slots.mean() / n_slots}
+
+
+# =====================================================================================
+# Inference (notebook 08)
+# =====================================================================================
+
+def block_bootstrap_test(df, stat_fn, freq="Q", n_boot=10000, seed=42, level=0.95):
+    """Estimate, percentile CI and two-sided p-value of H0: statistic = 0, from the same block resamples.
+    The p-value recentres the draws on the null: p = (1 + #{|draw - estimate| >= |estimate|}) / (B + 1)."""
+    assert df["date"].notna().all(), "Missing dates: blocks would differ from groupby"
+    codes = df["date"].dt.to_period(freq).to_numpy()
+    blocks = [np.flatnonzero(codes == k) for k in sorted(pd.unique(codes))]
+    rng = np.random.default_rng(seed)
+    estimate = stat_fn(df)
+    draws = np.array([stat_fn(df.iloc[np.concatenate([blocks[i] for i in rng.integers(0, len(blocks), len(blocks))])])
+                      for _ in range(n_boot)], dtype=float)
+    draws = draws[np.isfinite(draws)]
+    tail = 100 * (1 - level) / 2
+    low, high = np.percentile(draws, [tail, 100 - tail])
+    p_value = (1 + np.sum(np.abs(draws - estimate) >= abs(estimate))) / (len(draws) + 1)
+    return estimate, low, high, p_value
+
+
+def holm(p_values, alpha=0.05):
+    """Holm step-down adjustment. Returns adjusted p-values and rejection decisions (family-wise error <= alpha)."""
+    p = np.asarray(p_values, dtype=float)
+    adjusted = np.empty(len(p))
+    running = 0.0
+    for rank, i in enumerate(np.argsort(p)):
+        running = max(running, min(1.0, (len(p) - rank) * p[i]))
+        adjusted[i] = running
+    return adjusted, adjusted <= alpha

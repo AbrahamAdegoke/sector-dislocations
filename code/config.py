@@ -59,3 +59,6 @@ RF_N_ESTIMATORS = 500
 RF_MAX_DEPTH = [2, 3, 5]
 RF_MIN_LEAF = [20, 50, 100]
 N_PLACEBO = 5                           # label permutations for the placebo test
+# Backtest
+COST_BPS = 5                # per one-way trade, on the gross notional
+COST_BPS_ROBUST = 10

@@ -1,0 +1,1 @@
+Downloaded 2026-12-10 with yfinance 1.7.0 (adjusted closes, auto_adjust=True)

@@ -1,0 +1,7 @@
+,0
+auc_regime,0.5229205837586176
+auc_ci_low,0.46705920946735624
+auc_ci_high,0.5731074549740575
+brier_regime,0.24962199050470155
+brier_naive,0.2502926693491012
+regimes_without_history,0.0

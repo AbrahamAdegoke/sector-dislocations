@@ -1,7 +1,7 @@
-"""Frozen primary predictions — validation selection, test evaluation."""
+"""Validation selection and test evaluation."""
 import streamlit as st
 from utils import *
-page('Predictive Models','Notebook 05 · Hyperparameters selected on 2015–2019; frozen models evaluated on 2020–2026','01 / PREDICTABILITY')
+page('Predictive Models','Hyperparameters selected on 2015–2019; models evaluated once on 2020–2026','01 / PREDICTABILITY')
 metrics=load('test_metrics.csv',index_col=0)
 if metrics is None:
     missing('test_metrics.csv'); st.stop()

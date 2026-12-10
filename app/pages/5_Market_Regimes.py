@@ -2,7 +2,7 @@
 import streamlit as st
 from utils import *
 import plotly.graph_objects as go
-page('Market Regimes','Notebook 09 · PCA and K-means fitted on 1991–2014 market data; frozen thereafter','03 / GENERALISATION')
+page('Market Regimes','PCA and K-means fitted on 1991–2014 market data only','03 / GENERALISATION')
 profile=load('regimes_profile.csv',index_col=0)
 if profile is None: missing('regimes_profile.csv'); st.stop()
 profile=profile.sort_index(); K=len(profile); names=[f'{i} · {n}' for i,n in enumerate(regime_names(K))]
@@ -32,7 +32,7 @@ with a:
         table(profile[variables].set_axis(names))
     show_figure('regimes_timeline.png','Daily regime assignment; dashed lines denote train and validation boundaries')
 with b:
-    st.write('Standardisation, PCA without whitening and K-means are fitted only on training days. Keep the smallest number of components reaching 80% of variance; choose K by training silhouette (2–4). Assign later days to frozen centres.')
+    st.write('Standardisation, PCA without whitening and K-means are fitted only on training days. Keep the smallest number of components reaching 80% of variance; choose K by training silhouette (2–4). Later days are assigned to the nearest training centre.')
     if sil is not None:
         fig=bar_chart([f'K = {k}' for k in sil.K],[('Silhouette',sil.silhouette,BLUE)],'Training silhouette · candidate cluster counts',ytitle='Silhouette score')
         fig.data[0].marker.color=[AQUA if k==K else GRAY for k in sil.K]; plot(fig)

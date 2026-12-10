@@ -1,7 +1,7 @@
 """Event definition and training-only event study."""
 import streamlit as st
 from utils import *
-page('Dislocations & Event Study','Notebooks 02–04 · Signal construction, average reaction and sample design','01 / PREDICTABILITY')
+page('Dislocations & Event Study','Signal construction, average reaction and sample design','01 / PREDICTABILITY')
 finding('No candidate horizon met the pre-specified positive-reversal confidence-bound rule; the default 20-session horizon was retained.')
 a,b,c=st.tabs(['Signal construction','Event study','Sample & diagnostics'])
 with a:

@@ -32,7 +32,7 @@ COL_LABELS = {'n':'Events','n_test':'Test events','n_blocks':'Quarterly blocks',
  'max_drawdown':'Maximum drawdown','total_return':'Total return','n_trades':'Trades','hit_rate':'Hit rate',
  'mean_trade_bp':'Mean trade (bp)','active_day_share':'Active days','mean_slot_allocation':'Mean slot allocation',
  'cost_bps':'Cost / side (bp)','reversal_share':'Reversal share','reversals':'Reversals','non_reversals':'Non-reversals',
- 'min_detectable_auc_iid':'Approx. detectable AUC (IID)','times_selected':'Folds selected','chosen_in_05':'Chosen in NB05',
+ 'min_detectable_auc_iid':'Approx. detectable AUC (IID)','times_selected':'Folds selected','chosen_in_05':'Primary setting',
  'auc_rf_full':'RF AUC','auc_logit_full':'Logit AUC','mean_rev_bp':'Mean reversal (bp)', 'ci_low_bp':'Lower CI (bp)',
  'ci_high_bp':'Upper CI (bp)','t_stat_iid':'IID t-statistic','share_reversal':'Reversal share', 'params':'Parameters'}
 PCT = {'ann_return','ann_vol','cagr','max_drawdown','total_return','hit_rate','active_day_share',
@@ -68,7 +68,6 @@ def page(title, subtitle, section='RESEARCH OVERVIEW'):
         st.divider()
         st.markdown('**RESEARCH LAB**')
         st.caption('HEC Lausanne · Advanced Data Analytics 2026')
-        st.caption('Historical study · frozen results\n\nNot a live signal or investment tool.')
 
 
 def finding(text, label='Key finding'):
@@ -210,5 +209,5 @@ def regime_names(k):
 
 def footer():
     st.divider()
-    st.caption('Research outputs from notebooks 01–09 · Historical, not live · Datastream (licensed), FRED and ETF sensitivity data. '
-               'No retraining or new market data in this interface. AI assistance: Claude and ChatGPT, as declared in the report.')
+    st.caption('Data: Datastream (licensed), FRED and ETF prices. '
+               'AI assistance: Claude and ChatGPT, as declared in the report.')

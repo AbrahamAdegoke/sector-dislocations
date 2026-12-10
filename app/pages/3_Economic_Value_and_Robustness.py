@@ -1,9 +1,9 @@
-"""Backtest (notebook 06) and robustness variants R1-R4 (notebook 07)."""
+"""Backtest and robustness variants R1-R4."""
 import streamlit as st
 
 from utils import *
 
-page("Economic Value & Robustness", "Notebooks 06-07 · idealised backtest with costs, four sensitivity variants", "02 / ECONOMIC VALUE")
+page("Economic Value & Robustness", "Idealised backtest with costs, four sensitivity variants", "02 / ECONOMIC VALUE")
 finding("The primary reversal strategies have negative returns after costs. The filtered strategy trades less, but the incremental return is not established and exposure differs.")
 tab_bt, tab_rob, tab_etf = st.tabs(["Backtest (indices)", "Robustness R1-R3", "R4: ETFs vs indices"])
 
@@ -62,7 +62,7 @@ with tab_rob:
                 table(detail, hide_index=True)
 
 with tab_etf:
-    st.markdown("Same frozen signals and threshold, traded with SPY and the Select Sector SPDR ETFs instead of indices, "
+    st.markdown("Same signals and threshold, traded with SPY and the Select Sector SPDR ETFs instead of indices, "
                 "on the same events and period. Differences can reflect tracking, fees and composition; signals are held fixed.")
     r4 = load("robustness_r4_backtest.csv")
     if r4 is None:

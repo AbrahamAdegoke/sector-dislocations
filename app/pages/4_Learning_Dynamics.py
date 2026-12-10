@@ -1,7 +1,7 @@
 """Exploratory generalisation and learning diagnostics."""
 import streamlit as st
 from utils import *
-page('Learning Dynamics','Notebook 08 · Exploratory diagnostics on an already observed test set; no replacement of the primary analysis','03 / GENERALISATION')
+page('Learning Dynamics','Exploratory diagnostics on an already observed test set; they do not replace the primary analysis','03 / GENERALISATION')
 finding('No comparison establishes an improvement after Holm correction. Learning curves and the detectability analysis highlight limited out-of-sample generalisation and statistical power.')
 power=load_series('learning_power.csv'); inf=load('learning_inference.csv',index_col=0)
 c=st.columns(4)
@@ -16,7 +16,7 @@ with a:
         vals=[power['observed_auc_rf_full'],power['min_detectable_auc_iid'],power['min_detectable_auc_dependence']]
         fig=ci_chart(['Observed RF AUC','Detectable · IID','Detectable · dependence'],[('AUC',vals,[np.nan]*3,[np.nan]*3,BLUE)],.5,'Observed discrimination versus approximate detectability','ROC-AUC')
         fig.data[0].marker.color=[ORANGE,GRAY,AQUA]; plot(fig)
-        st.caption('Illustrative detectability: one-sided 5%, 80% power, null-variance approximation. The dependence adjustment uses the block/IID variance ratio of the frozen RF predictions. It is not an exact power calculation.')
+        st.caption('Illustrative detectability: one-sided 5%, 80% power, null-variance approximation. The dependence adjustment uses the block/IID variance ratio of the random forest predictions. It is not an exact power calculation.')
         with st.expander('Power diagnostics'): table(power.to_frame('Value'))
     if inf is not None:
         plot(ci_chart(list(inf.index),[('AUC difference',inf.auc_difference,inf.ci_low,inf.ci_high,BLUE)],0,'Seven pre-specified comparisons · nominal 95% CI','Δ test AUC',height=510))
@@ -57,5 +57,5 @@ with d:
     if cv is not None:
         section('Hyperparameter stability')
         with st.expander('All temporal cross-validation settings',expanded=True): table(cv,hide_index=True)
-        st.caption('Five chronological folds, diagnostic only. Hyperparameters of the primary model remain frozen.')
+        st.caption('Five chronological folds, diagnostic only. Hyperparameters of the primary model are unchanged.')
 footer()

@@ -1,4 +1,4 @@
-"""Research landing page — reads frozen, aggregate outputs only."""
+"""Research landing page: aggregate results only."""
 import streamlit as st
 from utils import load, load_series, model_ci, page, plot, finding, section, table, footer
 

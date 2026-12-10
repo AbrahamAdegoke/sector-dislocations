@@ -1,0 +1,10 @@
+pandas
+numpy
+openpyxl
+matplotlib
+scikit-learn
+pandas_market_calendars
+yfinance
+pytest
+streamlit
+plotly

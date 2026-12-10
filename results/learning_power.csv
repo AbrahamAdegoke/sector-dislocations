@@ -1,0 +1,10 @@
+,0
+n_test,299.0
+n_positive,146.0
+n_negative,153.0
+se_auc_null_iid,0.033453985245987514
+min_detectable_auc_iid,0.5831824932985017
+design_effect_block_vs_iid,1.062914731459553
+effective_n,281.30196256610805
+min_detectable_auc_dependence,0.5857592840658093
+observed_auc_rf_full,0.5279344614558151

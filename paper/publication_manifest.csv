@@ -1,0 +1,29 @@
+output,source,sha256,note
+paper/tables/t01_sample.tex,results/dataset_split.csv,79172fd4cd6f75dff28c27141bfec5d2c9d65f42423a2e2291fa49ac0b77defd,After purging; dates are event dates.
+paper/tables/a01_event_counts.tex,results/event_counts.csv,a9b42007dce459e6b40884e4366c8e773fe8955b1bdaf063f5f87bd8393ad815,Before purging.
+paper/figures/f01_event_horizons.png,results/event_study_by_horizon.csv,30846d1215187464b4229dd3d9a31718898cefb2c1cc67328ef3632f924c37e2,Training only; nominal 95% quarterly bootstrap intervals; common sample.
+paper/tables/a02_event_horizons.tex,results/event_study_by_horizon.csv,30846d1215187464b4229dd3d9a31718898cefb2c1cc67328ef3632f924c37e2,Training common-horizon sample; iid t-statistic not used for inference.
+paper/tables/t02_prediction.tex,results/test_metrics.csv,141ce220e3c93143a8d6ed6a570b891aa9e38713fb96f0249ba635a8511ffc59,Nominal test AUC intervals; model selection on validation.
+paper/tables/t02_prediction.tex,results/chosen_settings.csv,afcaf15892966ed102915e89ca359bcd6d43cc23adf4efe00ded03e85b1b1e94,Nominal test AUC intervals; model selection on validation.
+paper/figures/f02_primary_auc.png,results/test_metrics.csv,141ce220e3c93143a8d6ed6a570b891aa9e38713fb96f0249ba635a8511ffc59,Nominal 95% intervals; no-discrimination reference 0.5.
+paper/tables/a03_primary_differences.tex,results/test_auc_differences.csv,ee6b14a2ddc1f665d678c0da4d01803cb7c2a15763ab4d4c9ee0ba3ca3783828,Paired nominal intervals; not multiplicity adjusted.
+paper/tables/a04_chosen_settings.tex,results/chosen_settings.csv,afcaf15892966ed102915e89ca359bcd6d43cc23adf4efe00ded03e85b1b1e94,Settings selected on validation.
+paper/tables/t03_backtest.tex,results/backtest_results.csv,b3f118480276c857b37b59edcf705c582355777797810594f4733f3cb6648980,Beta hedge; per-side cost; test only.
+paper/tables/a05_filter_difference.tex,results/backtest_filter_value.csv,5a675aa790abba8c8672eed2cd853015b4af6e86b00dacca01a7cc6e2e1e28ea,Annualised difference; nominal interval; not risk-matched.
+paper/figures/f03_cost_sensitivity.png,results/backtest_results.csv,b3f118480276c857b37b59edcf705c582355777797810594f4733f3cb6648980,Primary beta hedge; test only.
+paper/tables/t04_robustness.tex,results/robustness_variants.csv,4205859b74f3c3e97e52936b89b43581600ae50456cc9aaf3f8426a867b4fcb1,Different targets/samples in variants; nominal intervals.
+paper/tables/a06_etf_robustness.tex,results/robustness_r4_backtest.csv,a0a15b33cf1a0fe0ac7a2445e411d3f179599620a1cd6804692ae2c6fe6fb43e,Beta hedge at 5 bp per side; same events and period.
+paper/tables/t05_learning.tex,results/learning_inference.csv,68363db2cf4d8cdfa454a9a8b4c1e920a9821bd6cb4ae04da73dab592ab6baaa,Nominal intervals; Holm p-values for seven comparisons.
+paper/tables/a07_power.tex,results/learning_power.csv,ae2a77fa9a0993aed4072e0398d0ef0734e9a9ba074d9bad7cb80ff5ca32f303,Approximate detectability; not exact power.
+paper/tables/a08_regime_reversal.tex,results/regimes_reversal.csv,cffec42b01faa6ffaab4de3671595d857b5898edea9ef1626cc4b8477168a10d,Descriptive regime-specific proportions; intervals nominal.
+paper/tables/a09_regime_baseline.tex,results/regimes_baseline.csv,f72d20189af93a148ccfca5825886b128b512d7fd3f446ceb776e9c33f99f4b8,Historical regime prevalence; descriptive comparison.
+paper/figures/f04_learning_curves.png,results/learning_curves.csv,3f7a6d69df997591f78ac3c1fd54f3d05a598857c44a4f282bc7d6aadfaa4d82,Exploratory; history depth and vintage change together.
+paper/tables/a10_reversal_distribution.tex,results/diagnostics_d1_distribution.csv,d8d58c78cb6afdda08d478f16595f1717f4722a795969a0d1c671fd6663a66d9,Training only; oriented abnormal log returns in bp except n and reversal share.
+paper/tables/t06a_volatility_errors.tex,results/diagnostics_d2_metrics.csv,367e33ac9edc4426b32543df1d85adb823947d36ea59da3646b139f77e3fe719,Log-volatility losses; sector-day observations; R2 relative to M1.
+paper/tables/t06b_volatility_inference.tex,results/diagnostics_d2_inference.csv,5413cc871e88cb1a97f41b4e8dc9e0b4ca711c331bacd46b5d6e5910f0695f94,Positive delta favours first named model; nominal CIs; Holm family of three.
+paper/tables/t06c_volatility_association.tex,results/diagnostics_d2_coefficients.csv,34d54b01070225cdaa6b8848752396c9e1e2d86ff90b4d4360c005b13016d918,"Train+validation, nominal bootstrap CI; exponentiated forecast scale."
+paper/figures/f05_volatility_inference.png,results/diagnostics_d2_inference.csv,5413cc871e88cb1a97f41b4e8dc9e0b4ca711c331bacd46b5d6e5910f0695f94,Nominal 95% CI; positive favours first named model. Holm p-values in T6b.
+paper/figures/event_study_train.png,figures/event_study_train.png,a1b1f3c2c23f8402ca659504b5086b725f1acdf9ee5b296205f4ebbf149884ad,Upstream figure copied without modification.
+paper/figures/backtest_test.png,figures/backtest_test.png,73472e63d01db0fc84ab6b72d37098a20dfaf91e7b117418e007e04cdf6f33e9,Upstream figure copied without modification.
+paper/figures/regimes_timeline.png,figures/regimes_timeline.png,bba435657eee93bc697d7efabf82c8db5e370e5553fecdaaa09863c6b9187f6c,Upstream figure copied without modification.
+paper/figures/diagnostics_reversal_distribution.png,figures/diagnostics_reversal_distribution.png,915d298e3f640d52cebd2945863aa99891f24ec70ef8f8ccb64633f937abf015,Upstream figure copied without modification.

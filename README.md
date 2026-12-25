@@ -8,12 +8,18 @@ When a sector moves unusually far from its historical relationship with the S&P 
 I study nine U.S. sectors using daily data from September 1989 to October 2026. The analysis identifies 1,501 dislocations. After excluding events whose outcomes are unavailable or cross sample boundaries, 970 events remain for training, 217 for validation and 299 for testing.
 
 **Main finding.** The random forest selected on validation achieved a test AUC of 0.528 (95% quarterly block-bootstrap interval 0.456–0.594). I found no reliable evidence that the models could predict reversals out of sample. Both the unfiltered and model-filtered strategies lost money before transaction costs.
-
 ## Explore the results
 
-[Interactive dashboard](https://sector-dislocations.streamlit.app) · [Model performance](results/test_metrics.csv) · [Backtest](results/backtest_results.csv) · [Robustness checks](results/robustness_variants.csv)
+- [Research paper (PDF)](paper.pdf)
+- [Video presentation](recording.mp4)
+- [Interactive dashboard](https://sector-dislocations.streamlit.app)
+- [Model performance](results/test_metrics.csv)
+- [Backtest results](results/backtest_results.csv)
+- [Robustness checks](results/robustness_variants.csv)
 
-<!-- Before submission, add the final paper link and the accessible recording URL here. -->
+The interactive dashboard uses the saved results and can be
+explored without running the notebooks. To reproduce the full
+analysis, follow the instructions below.
 
 The dashboard reads saved results. To regenerate the paper's tables and figures from the saved CSV files and charts, run [notebook 10](code/10_paper_tables.ipynb) after setup. To rebuild the intermediate data and refit the models, run all 11 notebooks in the order below.
 
@@ -28,9 +34,11 @@ python -m pip install jinja2 ipython
 
 Use the Jupyter environment provided by Nuvolos. For a local setup without Jupyter, install it with `python -m pip install jupyterlab` and start it with `python -m jupyter lab`.
 
-**Estimated runtime:** Approximately 10–20 minutes for the full
-analysis, depending on the computing environment. No GPU or
-additional computing resources are required.
+**Estimated runtime:** Approximately 6 minutes for the complete
+analysis and an additional 2 minutes for the automated tests,
+based on a reproduction run from a fresh copy of the repository.
+Execution time may vary depending on the computing environment.
+No GPU or additional computing resources are required.
 
 ## Data
 
@@ -65,20 +73,40 @@ Open each notebook in `code/`, restart its kernel and run all cells before movin
 | [09 · Market regimes](code/09_market_regimes.ipynb) | Fit PCA and k-means on training days and compare regimes | `results/regimes_*.csv` |
 | [09b · Economic diagnostics](code/09b_economic_diagnostics.ipynb) | Examine reversal sizes and forecast volatility | `results/diagnostics_*.csv` |
 | [10 · Paper outputs](code/10_paper_tables.ipynb) | Generate LaTeX tables, figures and a source manifest | `paper/tables/`, `paper/figures/`, `paper/publication_manifest.csv` |
-**Reproducing the paper tables.**
 
-After running notebook 10, execute the following command
-from the repository root to reproduce the six tables
-exactly as presented in the research paper.
+### Reproducing the paper tables
 
-    python paper/generate_tables.py --root .
+After running notebook 10, execute the following command from
+the repository root to reproduce the six tables presented
+in the research paper.
 
-The script reads the saved results and verifies their
-consistency with the reported values using
-`paper/table_layout.json`. Table A1 contains the feature
-definitions stored in the same file.
+```bash
+python paper/generate_tables.py --root .
+```
 
-**Reproduction checks.** The cleaned sample should contain 9,335 NYSE sessions. Compare [event counts](results/event_counts.csv) with the 1,501 events detected at the 1.5 threshold and [sample sizes](results/dataset_split.csv) with the 1,486 retained events. The test period starts in 2020. Notebooks 08, 09 and 09b revisit this period for exploratory analysis.
+The script reads the saved results and checks that the numerical
+values match those reported in the paper using
+`paper/table_layout.json`. Table A1 contains the definitions
+of the predictive features stored in the same file.
+
+### Reproduction checks
+
+The following results can be used to verify that the analysis
+has been reproduced correctly.
+
+| Indicator | Expected result |
+|---|---:|
+| NYSE trading days | 9,335 |
+| Dislocations (threshold 1.5) | 1,501 |
+| Dislocations (threshold 2.0) | 852 |
+| Events after sample filtering | 1,486 |
+| Training events | 970 |
+| Validation events | 217 |
+| Test events | 299 |
+| Random forest test AUC | 0.528 |
+
+The test period starts in 2020. Notebooks 08, 09 and 09b
+revisit this period for exploratory analysis.
 
 ## Tests and local dashboard
 

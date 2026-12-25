@@ -1,0 +1,13 @@
+\begin{tabular}{@{}p{0.45\linewidth}r l r@{}}
+\toprule
+Comparison & \shortstack{Difference\\in AUC} & \shortstack{95\%\\interval} & \shortstack{Holm\\p-value} \\
+\midrule
+Random forest: full vs without shape & +0.017 & {[}\ensuremath{-}0.011, 0.045{]} & 1.000 \\
+Logit: direction-adjusted vs full & +0.063 & {[}\ensuremath{-}0.001, 0.133{]} & 0.454 \\
+Random forest vs direction-adjusted logit & \ensuremath{-}0.019 & {[}\ensuremath{-}0.089, 0.048{]} & 1.000 \\
+Random forest: growing vs fixed window & \ensuremath{-}0.005 & {[}\ensuremath{-}0.028, 0.020{]} & 1.000 \\
+Random forest: rolling vs fixed window & \ensuremath{-}0.021 & {[}\ensuremath{-}0.078, 0.035{]} & 1.000 \\
+Logit: growing vs fixed window & \ensuremath{-}0.004 & {[}\ensuremath{-}0.016, 0.010{]} & 1.000 \\
+Logit: rolling vs fixed window & +0.004 & {[}\ensuremath{-}0.052, 0.062{]} & 1.000 \\
+\bottomrule
+\end{tabular}

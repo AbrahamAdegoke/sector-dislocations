@@ -1,0 +1,21 @@
+\begin{tabular}{@{}p{0.14\linewidth}p{0.22\linewidth}p{0.57\linewidth}@{}}
+\toprule
+Group & Feature & Definition \\
+\midrule
+Dislocation & Z-score & \(Z_{i,t}\) on the event day (equation 3) \\
+ & Absolute Z-score & \(|Z_{i,t}|\) \\
+ & Shock & Largest daily absolute abnormal return divided by the sum of absolute abnormal returns over 20 days (1/20 for a slow drift, 1 for a single-day move) \\
+Sector & Sector volatility & Annualised standard deviation of the sector's daily log returns over 20 days \\
+ & Beta & Market-model beta used for the abnormal return (equation 1) \\
+ & Relative momentum & Sector return minus market return from about 12 months to 1 month before the event \\
+Market & Market return & S\&P 500 log return over 20 days \\
+ & Market volatility & Annualised standard deviation of S\&P 500 daily log returns over 20 days \\
+ & Market trend & 1 if the S\&P 500 is above its 200-day average, 0 otherwise \\
+ & Dispersion & Cross-sectional standard deviation of the nine sectors' 20-day returns relative to the market \\
+Stress & VIX & VIX level, previous day \\
+ & VIX change & 20-day change in the VIX, previous day \\
+Rates & Two-year yield & DGS2, previous day \\
+ & Slope & DGS10 minus DGS2, previous day \\
+ & Slope change & 20-day change in the slope, previous day \\
+\bottomrule
+\end{tabular}

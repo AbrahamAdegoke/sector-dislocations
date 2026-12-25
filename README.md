@@ -1,88 +1,94 @@
 # Predicting Reversal in U.S. Equity Sector Dislocations
 
-Semester project, Advanced Data Analytics, HEC Lausanne, Fall 2026. Author: Abraham Adegoke.
+Abraham Adegoke · Master in Finance, HEC Lausanne, University of Lausanne  
+Advanced Data Analytics · Fall 2026
 
-Sectors sometimes move far away from their usual behaviour relative to the market. This project detects these
-dislocations in nine S&P 500 sectors (1989–2026) and tests whether they reverse or persist, whether this can be
-predicted with logistic regressions and a random forest, whether the prediction has economic value, and what
-dislocations tell us about future risk.
+When a sector moves unusually far from its historical relationship with the S&P 500, can we predict whether it will reverse over the next 20 trading days?
 
-- Paper: `paper.pdf`
-- Recording (about 15 minutes): LINK TO ADD
-- Interactive results: https://sector-dislocations.streamlit.app
+I study nine U.S. sectors using daily data from September 1989 to October 2026. The analysis identifies 1,501 dislocations. After excluding events whose outcomes are unavailable or cross sample boundaries, 970 events remain for training, 217 for validation and 299 for testing.
 
-## 1. Install
+**Main finding.** The random forest selected on validation achieved a test AUC of 0.528 (95% quarterly block-bootstrap interval 0.456–0.594). I found no reliable evidence that the models could predict reversals out of sample. Both the unfiltered and model-filtered strategies lost money before transaction costs.
 
-Python 3.12 (the version used for the results).
+## Explore the results
 
+[Interactive dashboard](https://sector-dislocations.streamlit.app) · [Model performance](results/test_metrics.csv) · [Backtest](results/backtest_results.csv) · [Robustness checks](results/robustness_variants.csv)
+
+<!-- Before submission, add the final paper link and the accessible recording URL here. -->
+
+The dashboard reads saved results. To regenerate the paper's tables and figures from the saved CSV files and charts, run [notebook 10](code/10_paper_tables.ipynb) after setup. To rebuild the intermediate data and refit the models, run all 11 notebooks in the order below.
+
+## Setup
+
+Use Python 3.12. In a terminal at the repository root, install the project dependencies in the same Python environment as the notebook kernel.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install jinja2 ipython
 ```
-pip install -r requirements.txt
-```
 
-## 2. Get the data
+Use the Jupyter environment provided by Nuvolos. For a local setup without Jupyter, install it with `python -m pip install jupyterlab` and start it with `python -m jupyter lab`.
 
-| Data | Source | In the repository? |
+**Estimated runtime.** Allow roughly 10–20 minutes for the full notebook sequence on a multicore CPU, excluding installation and automated tests. This is a planning estimate based on local timings of representative bootstrap and model-fitting operations. Actual runtime on Nuvolos may vary. No GPU or external computing service is required.
+
+## Data and access
+
+The current repository contains all three input files in `data/raw/`. No additional download is needed for the supplied sample.
+
+| File | Source | Contents |
 |---|---|---|
-| S&P 500 and nine sector total-return indices, VIX, Fed Funds rate | Refinitiv Datastream | **No** (licensed) |
-| 2-year and 10-year Treasury yields (DGS2, DGS10) | FRED | Yes, `data/raw/fred_rates.csv` |
-| SPY and SPDR sector ETF prices (check R4 only) | Yahoo Finance, via yfinance | Yes, `data/raw/etf_prices.csv` |
+| `ada_data.xlsx` | Refinitiv Datastream, University of Lausanne institutional licence | S&P 500 and nine sector total-return indices, VIX and effective federal funds rate |
+| `fred_rates.csv` | Federal Reserve Bank of St. Louis, FRED | Two- and ten-year Treasury yields (DGS2 and DGS10) |
+| `etf_prices.csv` | Yahoo Finance via yfinance | Adjusted SPY and sector ETF prices for robustness check R4 |
 
-**Datastream is licensed** (accessed through the University of Lausanne). Its licence does not allow the data to be
-shared, so the file is not in the repository. To run the code, a user with Datastream access must export the
-following daily series, from the earliest date available to 5 October 2026, into one Excel file saved as `data/raw/ada_data.xlsx`:
+The data providers retain their rights. The university licence governs the Datastream export. This repository grants no additional redistribution rights. ETF download details are recorded in [the download log](data/raw/etf_prices_download.txt).
+
+### Recreating the Datastream input
+
+With authorised Datastream access, export daily observations from the earliest available date through 5 October 2026. Save the workbook as `data/raw/ada_data.xlsx`. Use the following series labels.
 
 - `S&P 500 COMPOSITE - TOT RETURN IND`
-- `S&P500 ES <SECTOR> - TOT RETURN IND` for the nine sectors: Info Technology, Energy, Consumer Staples, Materials,
-  Financials, Health Care, Consumer Discretionary, Industrials, Utilities
+- `S&P500 ES <SECTOR> - TOT RETURN IND` for INFO TECHNOLOGY, ENERGY, CONSUMER STAPLES, MATERIALS, FINANCIALS, HEALTH CARE, CONSUMER DISCRETIONARY, INDUSTRIALS and UTILITIES
 - `CBOE SPX VOLATILITY VIX (NEW) - PRICE INDEX`
 - `US FED FUNDS EFF RATE (D) - MIDDLE RATE`
 
-The Excel export may contain several side-by-side blocks. Each block starts with a date column, and its second row
-holds the series names, with `Name` in the date column. Notebook 01 reads this layout and checks the result.
+On the first worksheet, each side-by-side block begins with a date column. Row 2 contains `Name` in that column and the series labels to its right. Notebook 01 aligns the series, filters NYSE trading sessions and carries forward Treasury yields on bond-market holidays. It downloads FRED yields only if the local rates file is missing.
 
-The FRED and Yahoo files are committed, so no download is needed. Notebook 01 downloads FRED again only if
-`fred_rates.csv` is missing. `data/raw/etf_prices_download.txt` records when and how the ETF prices were downloaded.
+## Reproduce the analysis
 
-## 3. Run
+Open each notebook in `code/`, restart its kernel and run all cells before moving to the next one. Notebook 01 creates `data/processed/` automatically. Git ignores this directory. Later notebooks read the intermediate files saved by earlier stages. A full run writes new outputs to the working copy.
 
-Run the notebooks in `code/` in this order. Each one runs from top to bottom in a fresh kernel, reads the output of
-the previous ones and saves its own.
-
-| Notebook | What it does | Main output |
+| Notebook | Purpose | Main outputs |
 |---|---|---|
-| `01_get_data` | Merge and clean the data (NYSE trading days only) | `data/processed/` |
-| `02_dislocation` | Market model, abnormal returns, Z-scores, events | `data/processed/`, `results/event_counts.csv` |
-| `03_events_study` | Event study and choice of horizon (training period) | `results/event_study_*`, `figures/` |
-| `04_dataset` | Features, target, split, look-ahead check | `data/processed/dataset.csv` |
-| `05_models` | Model selection on validation, single test evaluation | `results/test_metrics.csv` |
-| `06_backtest` | Trading strategy with costs | `results/backtest_*` |
-| `07_robustness` | Variants R1–R4 | `results/robustness_*` |
-| `08_learning_dynamics` | Exploratory: power, retraining, learning curves | `results/learning_*` |
-| `09_market_regimes` | Exploratory: PCA and k-means regimes | `results/regimes_*` |
-| `09b_economic_diagnostics` | Exploratory: reversal size and volatility models | `results/diagnostics_*` |
-| `10_paper_tables` | Tables and figures of the paper | `paper/tables/`, `paper/figures/` |
+| [01 · Get data](code/01_get_data.ipynb) | Clean and align the input series | `data/processed/indices.csv` |
+| [02 · Dislocations](code/02_dislocation.ipynb) | Estimate rolling market models and detect threshold crossings | Abnormal returns, Z-scores and event counts |
+| [03 · Event study](code/03_events_study.ipynb) | Compare five horizons on training events | `results/event_study_by_horizon.csv` |
+| [04 · Dataset](code/04_dataset.ipynb) | Build features and labels, remove boundary overlaps and check for look-ahead bias | `data/processed/dataset.csv` |
+| [05 · Models](code/05_models.ipynb) | Select models on validation and evaluate on the held-out test period | `results/test_metrics.csv` |
+| [06 · Backtest](code/06_backtest.ipynb) | Compare trading rules, hedge ratios and transaction costs | `results/backtest_results.csv` |
+| [07 · Robustness](code/07_robustness.ipynb) | Vary the threshold, returns, target and traded instruments | `results/robustness_*.csv` |
+| [08 · Learning dynamics](code/08_learning_dynamics.ipynb) | Examine statistical power, retraining and learning curves | `results/learning_*.csv` |
+| [09 · Market regimes](code/09_market_regimes.ipynb) | Fit PCA and k-means on training days and compare regimes | `results/regimes_*.csv` |
+| [09b · Economic diagnostics](code/09b_economic_diagnostics.ipynb) | Examine reversal sizes and forecast volatility | `results/diagnostics_*.csv` |
+| [10 · Paper outputs](code/10_paper_tables.ipynb) | Generate LaTeX tables, figures and a source manifest | `paper/tables/`, `paper/figures/`, `paper/publication_manifest.csv` |
 
-All parameters are in `code/config.py` and shared functions in `code/helpers.py`. The automated tests run with:
+**Reproduction checks.** The cleaned sample should contain 9,335 NYSE sessions. Compare [event counts](results/event_counts.csv) with the 1,501 events detected at the 1.5 threshold and [sample sizes](results/dataset_split.csv) with the 1,486 retained events. The test period starts in 2020. Notebooks 08, 09 and 09b revisit this period for exploratory analysis.
 
-```
-pytest code/
-```
+## Tests and local dashboard
 
-The Streamlit app reads the saved results and runs locally with `streamlit run app/Home.py`.
+From the repository root, run the bootstrap and inference tests with
 
-**Running time.** About XX minutes for all notebooks on the Nuvolos workspace provided by the course (no other
-resource needed). The bootstrap notebooks (05 to 09b) take most of the time.
-
-## 4. Repository
-
-```
-code/       notebooks 01–10, config.py, helpers.py, tests
-data/raw/   FRED and ETF data (Datastream file to add, see section 2)
-results/    saved results (CSV)
-figures/    figures produced by the notebooks
-paper/      tables and figures used in the paper
-app/        Streamlit application
+```bash
+python -m pytest -q code/
 ```
 
-Generative AI tools were used for parts of the code and text. They are declared in Appendix D of the paper and in
-the notebook headers.
+Launch the dashboard locally with
+
+```bash
+python -m streamlit run app/Home.py
+```
+
+[Configuration](code/config.py) contains the main study parameters. [Shared functions](code/helpers.py) implement data transformations, model evaluation, resampling and portfolio accounting.
+
+## Use of AI tools
+
+Claude and ChatGPT assisted with code, writing and review. Appendix D of the paper describes their respective roles. Notebook headers provide additional attribution.

@@ -1,7 +1,3 @@
-# licensed data (Datastream, WRDS): see README for how to obtain them
-data/raw/ada_data.xlsx
-data/raw/*wrds*
-data/processed/
 
 # notebook, Python and system files
 .ipynb_checkpoints/

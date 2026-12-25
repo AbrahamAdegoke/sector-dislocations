@@ -28,30 +28,25 @@ python -m pip install jinja2 ipython
 
 Use the Jupyter environment provided by Nuvolos. For a local setup without Jupyter, install it with `python -m pip install jupyterlab` and start it with `python -m jupyter lab`.
 
-**Estimated runtime.** Allow roughly 10–20 minutes for the full notebook sequence on a multicore CPU, excluding installation and automated tests. This is a planning estimate based on local timings of representative bootstrap and model-fitting operations. Actual runtime on Nuvolos may vary. No GPU or external computing service is required.
+**Estimated runtime:** Approximately 10–20 minutes for the full
+analysis, depending on the computing environment. No GPU or
+additional computing resources are required.
 
-## Data and access
+## Data
 
-The current repository contains all three input files in `data/raw/`. No additional download is needed for the supplied sample.
+All raw data required to reproduce the analysis are available in the
+[data/raw](data/raw/) directory. No additional download is required.
 
-| File | Source | Contents |
+| File | Source | Description |
 |---|---|---|
-| `ada_data.xlsx` | Refinitiv Datastream, University of Lausanne institutional licence | S&P 500 and nine sector total-return indices, VIX and effective federal funds rate |
-| `fred_rates.csv` | Federal Reserve Bank of St. Louis, FRED | Two- and ten-year Treasury yields (DGS2 and DGS10) |
-| `etf_prices.csv` | Yahoo Finance via yfinance | Adjusted SPY and sector ETF prices for robustness check R4 |
+| [ada_data.xlsx](data/raw/ada_data.xlsx) | Refinitiv Datastream | S&P 500 and nine sector total-return indices, VIX and effective federal funds rate |
+| [fred_rates.csv](data/raw/fred_rates.csv) | FRED | 2-year and 10-year US Treasury yields |
+| [etf_prices.csv](data/raw/etf_prices.csv) | Yahoo Finance | Adjusted ETF prices for robustness check R4 |
 
-The data providers retain their rights. The university licence governs the Datastream export. This repository grants no additional redistribution rights. ETF download details are recorded in [the download log](data/raw/etf_prices_download.txt).
-
-### Recreating the Datastream input
-
-With authorised Datastream access, export daily observations from the earliest available date through 5 October 2026. Save the workbook as `data/raw/ada_data.xlsx`. Use the following series labels.
-
-- `S&P 500 COMPOSITE - TOT RETURN IND`
-- `S&P500 ES <SECTOR> - TOT RETURN IND` for INFO TECHNOLOGY, ENERGY, CONSUMER STAPLES, MATERIALS, FINANCIALS, HEALTH CARE, CONSUMER DISCRETIONARY, INDUSTRIALS and UTILITIES
-- `CBOE SPX VOLATILITY VIX (NEW) - PRICE INDEX`
-- `US FED FUNDS EFF RATE (D) - MIDDLE RATE`
-
-On the first worksheet, each side-by-side block begins with a date column. Row 2 contains `Name` in that column and the series labels to its right. Notebook 01 aligns the series, filters NYSE trading sessions and carries forward Treasury yields on bond-market holidays. It downloads FRED yields only if the local rates file is missing.
+The main sample covers daily observations from 11 September 1989 to
+5 October 2026. Datastream data were obtained through the University
+of Lausanne's institutional subscription. All rights remain with
+the respective data providers.
 
 ## Reproduce the analysis
 
@@ -70,6 +65,18 @@ Open each notebook in `code/`, restart its kernel and run all cells before movin
 | [09 · Market regimes](code/09_market_regimes.ipynb) | Fit PCA and k-means on training days and compare regimes | `results/regimes_*.csv` |
 | [09b · Economic diagnostics](code/09b_economic_diagnostics.ipynb) | Examine reversal sizes and forecast volatility | `results/diagnostics_*.csv` |
 | [10 · Paper outputs](code/10_paper_tables.ipynb) | Generate LaTeX tables, figures and a source manifest | `paper/tables/`, `paper/figures/`, `paper/publication_manifest.csv` |
+**Reproducing the paper tables.**
+
+After running notebook 10, execute the following command
+from the repository root to reproduce the six tables
+exactly as presented in the research paper.
+
+    python paper/generate_tables.py --root .
+
+The script reads the saved results and verifies their
+consistency with the reported values using
+`paper/table_layout.json`. Table A1 contains the feature
+definitions stored in the same file.
 
 **Reproduction checks.** The cleaned sample should contain 9,335 NYSE sessions. Compare [event counts](results/event_counts.csv) with the 1,501 events detected at the 1.5 threshold and [sample sizes](results/dataset_split.csv) with the 1,486 retained events. The test period starts in 2020. Notebooks 08, 09 and 09b revisit this period for exploratory analysis.
 

@@ -29,7 +29,6 @@ Use Python 3.12. In a terminal at the repository root, install the project depen
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install jinja2 ipython
 ```
 
 Use the Jupyter environment provided by Nuvolos. For a local setup without Jupyter, install it with `python -m pip install jupyterlab` and start it with `python -m jupyter lab`.

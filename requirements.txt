@@ -8,3 +8,5 @@ yfinance==1.7.0
 pytest==9.2.0
 streamlit
 plotly
+jinja2
+ipython

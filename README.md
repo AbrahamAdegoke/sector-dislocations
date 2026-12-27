@@ -11,15 +11,11 @@ I study nine U.S. sectors using daily data from September 1989 to October 2026. 
 ## Explore the results
 
 - [Research paper (PDF)](paper.pdf)
-- [Video presentation](recording.mp4)
+- [Video presentation (16 min 27 s)](https://github.com/AbrahamAdegoke/sector-dislocations/releases/download/v1.0/Recording.mp4)
 - [Interactive dashboard](https://sector-dislocations.streamlit.app)
 - [Model performance](results/test_metrics.csv)
 - [Backtest results](results/backtest_results.csv)
 - [Robustness checks](results/robustness_variants.csv)
-
-The interactive dashboard uses the saved results and can be
-explored without running the notebooks. To reproduce the full
-analysis, follow the instructions below.
 
 The dashboard reads saved results. To regenerate the paper's tables and figures from the saved CSV files and charts, run [notebook 10](code/10_paper_tables.ipynb) after setup. To rebuild the intermediate data and refit the models, run all 11 notebooks in the order below.
 
